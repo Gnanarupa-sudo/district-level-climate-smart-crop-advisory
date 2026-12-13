@@ -1,0 +1,246 @@
+# 🌾 District-Level Climate-Smart Crop Advisory System
+
+## 📌 Project Overview
+
+The **District-Level Climate-Smart Crop Advisory System** is a data-driven agricultural decision-support application developed using Python and Streamlit. It provides district-specific crop recommendations for Andhra Pradesh by combining historical agricultural production data, real-time weather information, and crop suitability parameters.
+
+The system helps users identify suitable crops for a selected district and agricultural season, assess current climate risks, and understand historical crop yield patterns.
+
+It integrates historical crop production records from data.gov.in with live weather observations from OpenWeatherMap to provide transparent and informative agricultural insights.
+
+## 🎯 Objectives
+
+- Provide district-level crop recommendations for all 26 current districts of Andhra Pradesh.
+- Analyze real-time weather conditions and identify potential climate risks.
+- Utilize historical agricultural data to understand crop yield performance.
+- Predict historical baseline crop yield using a Random Forest Regression model.
+- Support climate-aware agricultural planning through data-driven insights.
+
+## ✨ Key Features
+
+### 1. District and Season Selection
+- Supports all 26 current districts of Andhra Pradesh.
+- Allows users to select the target agricultural season.
+- Maps newly formed districts to their historical parent districts where required.
+
+### 2. Real-Time Weather Monitoring
+- Retrieves current weather information using the OpenWeatherMap API.
+- Displays temperature, humidity, rainfall observations, and weather conditions.
+- Uses district-based geocoding to identify weather locations.
+
+### 3. Climate Risk Assessment
+- Evaluates short-term climate risks based on available weather observations.
+- Considers temperature stress, humidity conditions, severe weather, and rainfall.
+- Generates weather-based farming advisories.
+
+### 4. Climate-Smart Crop Recommendation
+- Recommends the top three suitable crops for the selected district and season.
+- Combines historical agricultural performance with current weather and crop suitability.
+- Uses temperature, humidity, and documented crop-season compatibility.
+- Provides a transparent scoring system with a maximum score of 100.
+
+### 5. Historical Crop Yield Prediction
+- Uses a Random Forest Regression model to estimate historical baseline crop yield.
+- Uses district, crop, season, and crop year as input features.
+- Applies One-Hot Encoding to categorical features.
+- Uses a chronological train-test split when sufficient historical years are available.
+- Displays model evaluation metrics such as MAE, MSE, RMSE, and R².
+
+### 6. Data Visualization
+- Displays model evaluation results.
+- Provides actual-versus-predicted yield plots.
+- Displays residual plots for model evaluation.
+- Provides detailed crop recommendation tables and scoring information.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| Pandas | Data processing and manipulation |
+| NumPy | Numerical operations |
+| Scikit-learn | Machine learning and model evaluation |
+| Random Forest Regressor | Historical yield prediction |
+| Matplotlib | Data visualization |
+| Requests | API communication |
+| data.gov.in API | Historical agricultural data |
+| OpenWeatherMap API | Real-time weather information |
+
+## 📊 Data Sources
+
+**1. data.gov.in**
+
+- Provides historical agricultural crop production records.
+- Includes district, crop, season, crop year, cultivated area, and production information.
+- Used for historical crop performance analysis and yield prediction.
+- The application maps historical parent districts to the current Andhra Pradesh district structure.
+
+**2. OpenWeatherMap API**
+
+- Provides current weather observations.
+- Retrieves temperature, relative humidity, rainfall observations, and weather conditions.
+- Used for climate risk assessment and weather-aware crop recommendations.
+
+**3. Agronomic Reference Sources**
+
+Crop suitability profiles include references to:
+- FAO EcoCrop / GAEZ
+- Tamil Nadu Agricultural University (TNAU)
+- ICAR institutes
+- National Horticulture Board (NHB)
+- Spices Board of India
+
+Some numerical crop thresholds, particularly humidity ranges, are heuristic assumptions or require further verification.
+
+## ⚙️ Methodology
+
+The system follows these major steps:
+
+1. **Data Collection:** Retrieve historical agricultural records from data.gov.in.
+2. **Data Preprocessing:** Validate records, remove duplicates, handle missing values, and calculate crop yield using production divided by cultivated area.
+3. **District Mapping:** Map the current 26 Andhra Pradesh districts to historical district records.
+4. **Weather Retrieval:** Fetch real-time weather observations using OpenWeatherMap.
+5. **Climate Risk Assessment:** Evaluate available weather parameters and generate farming advisories.
+6. **Crop Recommendation:** Calculate a weighted suitability score using historical crop performance, temperature, humidity, and season compatibility.
+7. **Yield Prediction:** Train a Random Forest Regression model using historical agricultural features.
+8. **Model Evaluation:** Evaluate predictions using MAE, MSE, RMSE, and R².
+9. **Visualization:** Display recommendations, weather information, prediction results, and evaluation charts through Streamlit.
+
+## 🧮 Crop Recommendation Scoring
+
+The system uses a weighted decision-support index ranging from 0 to 100.
+
+**Total Score = Historical Performance Score + Weather and Season Suitability Score**
+
+| Component | Maximum Score |
+|---|---:|
+| Relative Historical Yield Ranking | 25 |
+| Inter-Annual Yield Consistency | 15 |
+| Relative Average Cultivated Area | 10 |
+| Temperature Suitability | 25 |
+| Humidity Suitability | 15 |
+| Season Compatibility | 10 |
+| **Total** | **100** |
+
+The score represents a relative decision-support ranking, not the probability of successful cultivation or guaranteed crop yield.
+
+## 💻 Installation and Setup
+
+### Prerequisites
+
+- Python 3.9 or later
+- pip package manager
+- VS Code or another Python IDE
+- Internet connection
+- data.gov.in API key
+- OpenWeatherMap API key
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Gnanarupa-sudo/district-level-climate-smart-crop-advisory.git
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd district-level-climate-smart-crop-advisory
+```
+
+### Step 3: Install Dependencies
+
+```bash
+pip install streamlit pandas numpy matplotlib requests scikit-learn
+```
+
+### Step 4: Configure API Keys
+
+The application requires two API keys:
+
+- `DATA_GOV_API_KEY`
+- `OPENWEATHER_API_KEY`
+
+Set them as environment variables.
+
+**Windows PowerShell:**
+
+```powershell
+$env:DATA_GOV_API_KEY="your_data_gov_api_key"
+$env:OPENWEATHER_API_KEY="your_openweather_api_key"
+```
+
+Replace the placeholder values with your actual API keys.
+
+For Linux/macOS:
+
+```bash
+export DATA_GOV_API_KEY="your_data_gov_api_key"
+export OPENWEATHER_API_KEY="your_openweather_api_key"
+```
+
+Never upload API keys or expose them in your source code or public repository.
+
+### Step 5: Run the Application
+
+```bash
+streamlit run district-level-climate-smart-crop-advisory.py
+```
+
+The Streamlit application will open in your web browser.
+
+## 📈 Machine Learning Model
+
+The project uses a **Random Forest Regressor** for historical crop yield prediction.
+
+**Input Features:**
+- District Name
+- Crop
+- Season
+- Crop Year
+
+**Target Variable:**
+- Historical Crop Yield
+
+Categorical variables are encoded using One-Hot Encoding, while crop year is used as a numerical feature.
+
+The model uses 100 decision trees with a fixed random state of 42. A chronological train-test split is preferred when sufficient historical years and records are available; otherwise, a random 80:20 fallback split is used.
+
+**Evaluation Metrics:**
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+The yield prediction model is kept separate from the weather-based crop recommendation score and uses historical features only.
+
+## ⚠️ Limitations
+
+- Historical agricultural records may represent older district boundaries.
+- Current weather observations do not represent long-term seasonal climate conditions.
+- Short-term rainfall observations are not treated as seasonal rainfall availability.
+- Some crop suitability thresholds, especially humidity ranges, are heuristic or require further verification.
+- Historical yield predictions are estimates based on available historical features, not guaranteed future yields.
+- Yield units can differ between crops. For example, coconut yield is recorded in nuts/ha, while most other crops use tonnes/ha.
+- Crop recommendations are decision-support suggestions and should be considered alongside local soil conditions, irrigation availability, and agricultural expert guidance.
+
+## 🚀 Future Enhancements
+
+- Integration of soil nutrient and soil moisture information.
+- Incorporation of long-term weather forecasts and seasonal climate data.
+- Addition of pest and disease risk prediction.
+- Improvement of crop suitability profiles using verified regional agronomic data.
+- Integration of irrigation and water availability recommendations.
+- Expansion to additional states and agricultural regions.
+
+## 👩‍💻 Author
+
+**Gnana Rupa Gorla**
+
+GitHub: [Gnanarupa-sudo](https://github.com/Gnanarupa-sudo)
+
+---
+
+**Project:** District-Level Climate-Smart Crop Advisory System
+
+*Developed to support climate-aware and data-driven agricultural decision-making.*
